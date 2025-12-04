@@ -5,8 +5,9 @@
   "main": "src/server.ts",
   "scripts": {
     "dev": "nodemon --watch src --ext ts --exec \"node --loader ts-node/esm src/server.ts\"",
-    "start": "node src/server.ts",
-    "build": "tsc",
+    "start": "npm run build && node dist/server.js",
+    "build": "tsc && npm run copy-docs",
+    "copy-docs": "node -e \"require('fs').cpSync('src/docs', 'dist/docs', {recursive: true})\"",
     "lint": "eslint . --ext .ts",
     "lint:fix": "eslint . --ext .ts --fix"
   },
